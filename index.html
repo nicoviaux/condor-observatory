@@ -5,76 +5,155 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CONDOR Observatory</title>
 <meta name="description" content="CONDOR is a gamma-ray and cosmic-ray observatory planned for Cerro Toco, Chile, at 5300 m above sea level. Website under construction.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
 <style>
 html,body{height:100%;margin:0}
-body{
-  background:linear-gradient(#0b1230 0%,#182452 55%,#3a4372 84%,#6b5f7d 100%);
-  color:#eef1f7;
-  font-family:"Archivo Variable","Helvetica Neue",Arial,sans-serif;
-  overflow:hidden;
-}
+body{background:linear-gradient(#050a1f 0%,#0a1638 60%,#13265a 100%);color:#e9edf6;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-1}
-main{padding:9vh 7vw 0;max-width:34rem}
-h1{margin:0;line-height:0;position:absolute;top:9vh;right:7vw}
-h1 img{display:block;width:9.5rem;height:auto;background:#fff;padding:.9rem;border-radius:6px}
-p{font-size:1.1rem;line-height:1.5;margin:1.6rem 0 0}
-main p:first-of-type{margin-top:0}
-.status{font-weight:600;color:#f0c64a}
-a{color:inherit;text-underline-offset:.2em}
-a:focus-visible{outline:2px solid #f0c64a;outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.9rem 5vw;background:rgba(5,10,31,.88);border-bottom:1px solid rgba(255,255,255,.14)}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.8rem;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.92rem}
+nav span{color:#8f9bb8;cursor:default}
+h1{margin:0;line-height:0;flex:none}
+.logo{display:block;height:5.2rem;width:auto}
+main{padding:2.6rem 5vw 0;max-width:34rem}
+p{font-size:1.2rem;line-height:1.55;margin:0 0 1rem}
+.status{font-style:italic;color:#aab6d3}
+.key{position:fixed;left:5vw;bottom:15.5vh;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem 1.7rem;font-size:.98rem;color:#c3cce0}
+.key li{display:flex;align-items:center;gap:.5rem;white-space:nowrap}
+.key i{width:1.5rem;border-top:2px solid;flex:none}
+.key em{font-style:italic;color:#fff;margin-right:.15rem}
+.key .g{border-color:rgb(255,186,48);border-top-style:dashed}
+.key .e{border-color:rgb(255,84,70)}
+.key .m{border-color:rgb(84,214,104)}
+.key .h{border-color:rgb(96,152,255)}
 @media (max-width:760px){
-  h1{position:static;margin-bottom:1.6rem}
-  h1 img{margin-left:auto;width:7.5rem}
+  header{padding:.7rem 5vw;align-items:flex-start}
+  nav{font-size:.84rem;gap:.2rem 1rem}
+  .logo{height:3.8rem}
+  main{padding-top:1.5rem}
+  p{font-size:1.05rem}
+  .key{display:grid;grid-template-columns:auto;gap:.2rem;font-size:.88rem;bottom:13.5vh}
 }
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <nav aria-label="Sections (coming soon)">
+    <span title="Coming soon">Science</span>
+    <span title="Coming soon">Detector</span>
+    <span title="Coming soon">Site</span>
+    <span title="Coming soon">Collaboration</span>
+    <span title="Coming soon">Publications</span>
+    <span title="Coming soon">Contact</span>
+  </nav>
+  <h1><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="5 17 110 87" role="img" aria-label="CONDOR Observatory">
+<title>CONDOR Observatory</title>
+<g transform="translate(25 10) scale(0.0625)">
+<path fill="#FFFFFF" d="M230 900A450 450 0 1 1 906 900Z"/>
+<path fill="#FFAA01" d="M164 400A452 452 0 0 1 972 400L596 400L568 358L540 400Z"/>
+<path fill="#0A47AE" stroke="#3F73D6" stroke-width="8" stroke-linejoin="round" d="M136 470Q235 512 335 533L505 538L466 598L568 598L670 598L631 538L801 533Q901 512 1000 470A452 452 0 0 1 908 900L568 610L228 900A452 452 0 0 1 136 470Z"/>
+</g>
+<path fill="#FFFFFF" d="M16.26 90.31Q14.56 90.31 13.1 89.75Q11.64 89.18 10.57 88.15Q9.49 87.12 8.9 85.72Q8.3 84.31 8.3 82.65Q8.3 80.99 8.9 79.58Q9.49 78.18 10.58 77.15Q11.66 76.12 13.11 75.55Q14.56 74.99 16.28 74.99Q18.11 74.99 19.62 75.62Q21.14 76.24 22.18 77.48L20.39 79.16Q19.58 78.29 18.58 77.85Q17.58 77.41 16.41 77.41Q15.24 77.41 14.27 77.8Q13.3 78.18 12.59 78.88Q11.88 79.58 11.48 80.54Q11.09 81.5 11.09 82.65Q11.09 83.8 11.48 84.76Q11.88 85.72 12.59 86.42Q13.3 87.12 14.27 87.5Q15.24 87.89 16.41 87.89Q17.58 87.89 18.58 87.45Q19.58 87.01 20.39 86.12L22.18 87.82Q21.14 89.04 19.62 89.67Q18.11 90.31 16.26 90.31Z M32.48 90.31Q30.73 90.31 29.27 89.74Q27.8 89.16 26.71 88.13Q25.63 87.1 25.03 85.7Q24.43 84.31 24.43 82.65Q24.43 80.99 25.03 79.6Q25.63 78.2 26.71 77.17Q27.8 76.14 29.27 75.56Q30.73 74.99 32.46 74.99Q34.2 74.99 35.66 75.56Q37.12 76.14 38.21 77.17Q39.29 78.2 39.89 79.6Q40.48 80.99 40.48 82.65Q40.48 84.31 39.89 85.72Q39.29 87.12 38.21 88.14Q37.12 89.16 35.66 89.74Q34.2 90.31 32.48 90.31ZM32.46 87.89Q33.59 87.89 34.54 87.5Q35.5 87.12 36.21 86.41Q36.91 85.69 37.3 84.75Q37.7 83.8 37.7 82.65Q37.7 81.5 37.3 80.55Q36.91 79.61 36.21 78.89Q35.5 78.18 34.54 77.8Q33.59 77.41 32.46 77.41Q31.33 77.41 30.38 77.8Q29.44 78.18 28.72 78.89Q28.01 79.61 27.62 80.55Q27.22 81.5 27.22 82.65Q27.22 83.78 27.62 84.74Q28.01 85.69 28.71 86.41Q29.42 87.12 30.37 87.5Q31.33 87.89 32.46 87.89Z M44.27 90.1V75.2H46.55L54.77 85.29V75.2H57.51V90.1H55.23L47.02 80.01V90.1Z M62.36 90.1V75.2H68.88Q71.3 75.2 73.14 76.14Q74.97 77.07 75.99 78.73Q77.01 80.39 77.01 82.65Q77.01 84.88 75.99 86.56Q74.97 88.23 73.14 89.16Q71.3 90.1 68.88 90.1ZM65.13 87.76H68.75Q70.41 87.76 71.65 87.12Q72.88 86.48 73.55 85.33Q74.22 84.18 74.22 82.65Q74.22 81.1 73.55 79.96Q72.88 78.82 71.65 78.18Q70.41 77.54 68.75 77.54H65.13Z M87.78 90.31Q86.03 90.31 84.57 89.74Q83.1 89.16 82.01 88.13Q80.93 87.1 80.33 85.7Q79.73 84.31 79.73 82.65Q79.73 80.99 80.33 79.6Q80.93 78.2 82.01 77.17Q83.1 76.14 84.57 75.56Q86.03 74.99 87.76 74.99Q89.5 74.99 90.96 75.56Q92.42 76.14 93.51 77.17Q94.59 78.2 95.19 79.6Q95.78 80.99 95.78 82.65Q95.78 84.31 95.19 85.72Q94.59 87.12 93.51 88.14Q92.42 89.16 90.96 89.74Q89.5 90.31 87.78 90.31ZM87.76 87.89Q88.89 87.89 89.84 87.5Q90.8 87.12 91.5 86.41Q92.21 85.69 92.6 84.75Q92.99 83.8 92.99 82.65Q92.99 81.5 92.6 80.55Q92.21 79.61 91.5 78.89Q90.8 78.18 89.84 77.8Q88.89 77.41 87.76 77.41Q86.63 77.41 85.68 77.8Q84.74 78.18 84.02 78.89Q83.31 79.61 82.92 80.55Q82.52 81.5 82.52 82.65Q82.52 83.78 82.92 84.74Q83.31 85.69 84.01 86.41Q84.71 87.12 85.67 87.5Q86.63 87.89 87.76 87.89Z M99.57 90.1V75.2H105.68Q108.66 75.2 110.35 76.6Q112.04 78.01 112.04 80.5Q112.04 82.14 111.28 83.32Q110.51 84.5 109.11 85.12Q109 85.18 108.87 85.23L112.3 90.1H109.32L106.28 85.74Q106 85.76 105.7 85.76H102.34V90.1ZM102.34 83.48H105.57Q107.4 83.48 108.33 82.69Q109.26 81.91 109.26 80.5Q109.26 79.07 108.33 78.31Q107.4 77.54 105.57 77.54H102.34Z"/>
+<path fill="#A9BDE8" d="M25.54 101.59Q24.84 101.59 24.25 101.35Q23.65 101.12 23.22 100.71Q22.78 100.29 22.54 99.73Q22.3 99.17 22.3 98.5Q22.3 97.83 22.54 97.27Q22.78 96.71 23.22 96.29Q23.65 95.88 24.25 95.65Q24.84 95.41 25.53 95.41Q26.23 95.41 26.82 95.65Q27.41 95.88 27.85 96.29Q28.28 96.71 28.52 97.27Q28.76 97.83 28.76 98.5Q28.76 99.17 28.52 99.73Q28.28 100.3 27.85 100.71Q27.41 101.12 26.82 101.35Q26.23 101.59 25.54 101.59ZM25.53 100.61Q25.99 100.61 26.37 100.45Q26.76 100.3 27.04 100.01Q27.32 99.73 27.48 99.34Q27.64 98.96 27.64 98.5Q27.64 98.04 27.48 97.66Q27.32 97.27 27.04 96.99Q26.76 96.7 26.37 96.55Q25.99 96.39 25.53 96.39Q25.08 96.39 24.7 96.55Q24.31 96.7 24.03 96.99Q23.74 97.27 23.58 97.66Q23.42 98.04 23.42 98.5Q23.42 98.95 23.58 99.34Q23.74 99.73 24.02 100.01Q24.31 100.3 24.69 100.45Q25.08 100.61 25.53 100.61Z M30.8 101.5V95.5H33.62Q34.7 95.5 35.26 95.92Q35.83 96.35 35.83 97.06Q35.83 97.54 35.6 97.87Q35.39 98.2 35.05 98.38Q35.16 98.41 35.26 98.46Q35.66 98.65 35.9 99Q36.14 99.35 36.14 99.87Q36.14 100.64 35.54 101.07Q34.95 101.5 33.79 101.5ZM31.92 100.63H33.72Q34.34 100.63 34.68 100.42Q35.01 100.21 35.01 99.76Q35.01 99.31 34.68 99.1Q34.34 98.89 33.72 98.89H31.92ZM31.92 98.03H33.5Q34.08 98.03 34.39 97.82Q34.7 97.62 34.7 97.21Q34.7 96.79 34.39 96.58Q34.08 96.37 33.5 96.37H31.92Z M40.05 101.59Q39.34 101.59 38.7 101.38Q38.06 101.18 37.68 100.87L38.07 100Q38.43 100.28 38.96 100.47Q39.49 100.66 40.05 100.66Q40.52 100.66 40.81 100.56Q41.1 100.45 41.24 100.28Q41.37 100.1 41.37 99.88Q41.37 99.61 41.18 99.44Q40.98 99.27 40.67 99.17Q40.35 99.07 39.97 98.99Q39.59 98.9 39.21 98.79Q38.83 98.67 38.52 98.49Q38.2 98.3 38.01 97.99Q37.81 97.69 37.81 97.21Q37.81 96.72 38.07 96.31Q38.33 95.9 38.87 95.66Q39.4 95.41 40.23 95.41Q40.77 95.41 41.3 95.55Q41.83 95.69 42.22 95.95L41.87 96.81Q41.47 96.57 41.04 96.46Q40.61 96.34 40.22 96.34Q39.75 96.34 39.47 96.45Q39.18 96.56 39.05 96.74Q38.91 96.92 38.91 97.15Q38.91 97.43 39.11 97.6Q39.3 97.76 39.61 97.86Q39.93 97.95 40.31 98.04Q40.7 98.13 41.08 98.24Q41.46 98.35 41.77 98.53Q42.09 98.71 42.28 99.02Q42.47 99.33 42.47 99.8Q42.47 100.28 42.21 100.69Q41.95 101.1 41.41 101.34Q40.87 101.59 40.05 101.59Z M44.43 101.5V95.5H48.81V96.43H45.55V97.99H48.45V98.91H45.55V100.57H48.93V101.5Z M51.04 101.5V95.5H53.5Q54.7 95.5 55.38 96.07Q56.06 96.63 56.06 97.63Q56.06 98.29 55.75 98.77Q55.44 99.25 54.88 99.49Q54.83 99.52 54.78 99.54L56.16 101.5H54.96L53.74 99.74Q53.62 99.75 53.5 99.75H52.15V101.5ZM52.15 98.83H53.45Q54.19 98.83 54.56 98.52Q54.94 98.2 54.94 97.63Q54.94 97.06 54.56 96.75Q54.19 96.44 53.45 96.44H52.15Z M59.93 101.5 57.31 95.5H58.52L60.52 100.13L62.53 95.5H63.65L61.03 101.5Z M64.42 101.5 67.12 95.5H68.22L70.92 101.5H69.76L69.16 100.11H66.16L65.57 101.5ZM68.79 99.24 67.66 96.61 66.54 99.24Z M73.76 101.5V96.44H71.77V95.5H76.87V96.44H74.88V101.5Z M81.37 101.59Q80.67 101.59 80.08 101.35Q79.49 101.12 79.05 100.71Q78.61 100.29 78.37 99.73Q78.13 99.17 78.13 98.5Q78.13 97.83 78.37 97.27Q78.61 96.71 79.05 96.29Q79.49 95.88 80.08 95.65Q80.67 95.41 81.37 95.41Q82.07 95.41 82.66 95.65Q83.24 95.88 83.68 96.29Q84.12 96.71 84.36 97.27Q84.6 97.83 84.6 98.5Q84.6 99.17 84.36 99.73Q84.12 100.3 83.68 100.71Q83.24 101.12 82.66 101.35Q82.07 101.59 81.37 101.59ZM81.37 100.61Q81.82 100.61 82.21 100.45Q82.59 100.3 82.87 100.01Q83.16 99.73 83.32 99.34Q83.47 98.96 83.47 98.5Q83.47 98.04 83.32 97.66Q83.16 97.27 82.87 96.99Q82.59 96.7 82.21 96.55Q81.82 96.39 81.37 96.39Q80.91 96.39 80.53 96.55Q80.15 96.7 79.86 96.99Q79.57 97.27 79.42 97.66Q79.26 98.04 79.26 98.5Q79.26 98.95 79.42 99.34Q79.57 99.73 79.86 100.01Q80.14 100.3 80.53 100.45Q80.91 100.61 81.37 100.61Z M86.64 101.5V95.5H89.1Q90.3 95.5 90.98 96.07Q91.66 96.63 91.66 97.63Q91.66 98.29 91.35 98.77Q91.04 99.25 90.48 99.49Q90.44 99.52 90.38 99.54L91.76 101.5H90.56L89.34 99.74Q89.23 99.75 89.11 99.75H87.75V101.5ZM87.75 98.83H89.06Q89.79 98.83 90.17 98.52Q90.54 98.2 90.54 97.63Q90.54 97.06 90.17 96.75Q89.79 96.44 89.06 96.44H87.75Z M95.24 101.5V99.4L92.88 95.5H94.07L95.83 98.42L97.6 95.5H98.7L96.35 99.38V101.5Z"/>
+</svg></h1>
+</header>
 <main>
-  <h1><img src="data:image/png;base64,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" width="120" height="120" alt="CONDOR Observatory"></h1>
   <p>At 5300&nbsp;m above sea level on Cerro Toco, in the Atacama Desert, Chile, CONDOR will be the highest gamma-ray and cosmic-ray observatory in the world.</p>
   <p class="status">This website is under construction.</p>
+  <ul class="key" aria-label="Particles shown in the animation">
+    <li><i class="g"></i><em>γ</em> photons</li>
+    <li><i class="e"></i><em>e<sup>±</sup></em> electrons</li>
+    <li><i class="m"></i><em>μ</em> muons</li>
+    <li><i class="h"></i><em>p, π</em> hadrons</li>
+  </ul>
 </main>
 
 <script>
 (function () {
   var cv = document.getElementById('sky'), g = cv.getContext('2d');
-  var W, H, ground, stars = [], panels = [], showers = [], nextAt = 0;
+  var W, H, top0, ground, v, step, stars = [], panels = [], showers = [], nextAt = 0;
+  var COLS = 22, ROWS = 12, grid = [], box = {};
+  var FONT = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
+  var COLOR = { g: '255,186,48', e: '255,84,70', m: '84,214,104', h: '96,152,255' };
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
   function resize() {
-    var d = Math.min(window.devicePixelRatio || 1, 2);
+    var d = Math.min(window.devicePixelRatio || 1, 2), i;
     W = window.innerWidth; H = window.innerHeight;
     cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
-    ground = H * 0.9;
+    top0 = document.querySelector('header').offsetHeight;
+    ground = H * 0.9; v = H * 0.75; step = H * 0.1;
     stars = [];
-    for (var i = 0; i < Math.round(W * H / 9000); i++)
-      stars.push([rnd(0, W), rnd(0, ground * 0.8), rnd(0.4, 1.1), rnd(0.25, 0.8)]);
+    for (i = 0; i < Math.round(W * H / 9000); i++)
+      stars.push([rnd(0, W), rnd(top0, ground * 0.85), rnd(0.4, 1.1), rnd(0.2, 0.7)]);
     panels = [];
-    for (var x = 6; x < W - 6; x += 14) panels.push({ x: x, hit: -9 });
-    if (still) { showers = [newShower(0)]; draw(99); }
+    for (var x = 6; x < W - 10; x += 14) panels.push({ x: x, hit: -9, type: 'e' });
+    grid = [];
+    for (i = 0; i < COLS * ROWS; i++) grid.push({ hit: -9, type: 'e' });
+    box.w = Math.min(190, W * 0.36); box.h = box.w * ROWS / COLS;
+    box.x = W - box.w - Math.max(16, W * 0.05); box.y = ground - box.h - H * 0.07 - 26;
+    showers = [];
+    if (still) { showers = [newShower(0, 'g')]; draw(99); }
   }
 
-  // Heitler-style cascade: each particle travels one step, then splits in two.
-  function newShower(t0) {
-    var s = { segs: [], end: t0 }, v = H * 0.75, step = H * 0.1, maxGen = 5 + Math.floor(rnd(0, 3));
-    function grow(x, y, a, t, gen) {
-      var len = gen === 0 ? rnd(0.15, 0.4) * H : step * rnd(0.6, 1.3);
-      if (gen > maxGen) len = H;                       // last generation runs to the ground
-      var x1 = x + Math.sin(a) * len, y1 = y + Math.cos(a) * len, landed = y1 >= ground;
-      if (landed) { var k = (ground - y) / (y1 - y); x1 = x + (x1 - x) * k; y1 = ground; len *= k; }
-      var t1 = t + len / v;
-      s.segs.push([x, y, x1, y1, t, t1, gen, landed]);
-      if (t1 > s.end) s.end = t1;
-      if (landed) return;
-      var spread = rnd(0.03, 0.09) * (1 + gen * 0.2);
-      grow(x1, y1, a + spread, t1, gen + 1);
-      grow(x1, y1, a - spread, t1, gen + 1);
+  // One straight track. Everything except muons stops at the ground.
+  function track(s, x, y, a, len, t, type, gen) {
+    var x1 = x + Math.sin(a) * len, y1 = y + Math.cos(a) * len, hitX = null, hitT = null, landed = false;
+    if (y < ground && y1 >= ground) {
+      var k = (ground - y) / (y1 - y);
+      hitX = x + (x1 - x) * k; hitT = t + len * k / v;
+      if (type !== 'm') { x1 = hitX; y1 = ground; len *= k; landed = true; }
     }
-    grow(rnd(0.08, 0.92) * W, -10, rnd(-0.3, 0.3), t0, 0);
+    var t1 = t + len / v;
+    s.segs.push({ x0: x, y0: y, x1: x1, y1: y1, t0: t, t1: t1, type: type, gen: gen, hitX: hitX, hitT: hitT, done: false });
+    if (t1 > s.end) s.end = t1;
+    return { x: x1, y: y1, t: t1, landed: landed };
+  }
+
+  // Electromagnetic cascade: a photon makes an e+e- pair, an electron radiates a photon.
+  function em(s, x, y, a, t, type, gen, maxGen, first) {
+    var last = gen > maxGen;
+    var len = first ? top0 + rnd(0.1, 0.3) * H : step * rnd(0.6, 1.3);
+    if (last) len = Math.random() < 0.55 ? H * 1.5 : step * rnd(0.3, 0.8);   // reaches the ground, or is absorbed
+    var r = track(s, x, y, a, len, t, type, gen);
+    if (r.landed || last) return;
+    var spread = rnd(0.03, 0.09) * (1 + gen * 0.2);
+    var kids = type === 'g' ? ['e', 'e'] : ['e', 'g'];
+    em(s, r.x, r.y, a + spread, r.t, kids[0], gen + 1, maxGen, false);
+    em(s, r.x, r.y, a - spread, r.t, kids[1], gen + 1, maxGen, false);
+  }
+
+  function muon(s, x, y, a, t) { track(s, x, y, a, (H + 6 - y) / Math.cos(a), t, 'm', 0); }
+
+  // Hadronic cascade: each interaction feeds a muon, a small electromagnetic shower and the next hadron.
+  function hadron(s, x, y, a, t, gen) {
+    var len = gen === 0 ? top0 + rnd(0.08, 0.22) * H : step * rnd(1.2, 2);
+    var r = track(s, x, y, a, len, t, 'h', 0);
+    if (r.landed) return;
+    if (Math.random() < 0.85) muon(s, r.x, r.y, a + rnd(-0.12, 0.12), r.t);
+    em(s, r.x, r.y, a + rnd(-0.1, 0.1), r.t, 'g', 0, 2 + Math.floor(rnd(0, 2)), false);
+    if (gen < 3) hadron(s, r.x, r.y, a + rnd(-0.05, 0.05), r.t, gen + 1);
+    else muon(s, r.x, r.y, a + rnd(-0.05, 0.05), r.t);
+  }
+
+  function newShower(t0, kind) {
+    var wide = W > 900;                       // on wide screens keep the showers clear of the text column
+    var x0 = (wide ? rnd(0.5, 0.9) : rnd(0.1, 0.9)) * W, a0 = wide ? rnd(-0.12, 0.22) : rnd(-0.25, 0.25);
+    var s = { segs: [], end: t0, kind: kind || (Math.random() < 0.6 ? 'g' : 'h'),
+              lx: x0 + Math.tan(a0) * (top0 + 28) + 9, axisX: x0 + Math.tan(a0) * (ground + 10),
+              cx: rnd(6, COLS - 6), cy: rnd(3, ROWS - 3) };
+    if (s.kind === 'g') em(s, x0, -10, a0, t0, 'g', 0, 5 + Math.floor(rnd(0, 3)), true);
+    else hadron(s, x0, -10, a0, t0, 0);
     return s;
+  }
+
+  function landed(s, q, now) {
+    var p = panels[Math.round((q.hitX - 6) / 14)];
+    if (p) { p.hit = now; p.type = q.type; }
+    var r = (q.hitX - s.axisX) / Math.max(9, W / 110), th = rnd(0, 6.283);
+    var gx = Math.round(s.cx + r * Math.cos(th)), gy = Math.round(s.cy + r * Math.sin(th));
+    if (gx >= 0 && gx < COLS && gy >= 0 && gy < ROWS) { var c = grid[gy * COLS + gx]; c.hit = now; c.type = q.type; }
   }
 
   function draw(now) {
@@ -84,43 +163,65 @@ a:focus-visible{outline:2px solid #f0c64a;outline-offset:3px}
       g.fillStyle = 'rgba(255,255,255,' + stars[i][3] + ')';
       g.fillRect(stars[i][0], stars[i][1], stars[i][2], stars[i][2]);
     }
-    g.lineCap = 'round';
-    for (i = showers.length - 1; i >= 0; i--) {
-      var s = showers[i], fade = 1 - Math.max(0, (now - s.end) / 0.9);
-      if (fade <= 0) { showers.splice(i, 1); continue; }
-      for (j = 0; j < s.segs.length; j++) {
-        var q = s.segs[j];
-        if (now < q[4]) continue;
-        var f = Math.min(1, (now - q[4]) / (q[5] - q[4]));
-        g.strokeStyle = 'rgba(222,232,255,' + (fade * (q[6] === 0 ? 0.95 : 0.6 / (1 + q[6] * 0.12))) + ')';
-        g.lineWidth = q[6] === 0 ? 1.5 : 1;
-        g.beginPath(); g.moveTo(q[0], q[1]);
-        g.lineTo(q[0] + (q[2] - q[0]) * f, q[1] + (q[3] - q[1]) * f); g.stroke();
-        if (f === 1 && q[7] && !q[8]) {
-          q[8] = true;
-          var p = panels[Math.round((q[2] - 6) / 14)];
-          if (p) p.hit = still ? now : q[5];
-        }
-      }
-    }
-    // ridge and ground
-    g.fillStyle = '#0a0f24';
+    // distant ridge, then the ground
+    g.fillStyle = '#040817';
     g.beginPath(); g.moveTo(0, ground);
     g.lineTo(W * 0.1, ground - H * 0.035); g.lineTo(W * 0.3, ground - H * 0.02);
     g.lineTo(W * 0.52, ground - H * 0.085); g.lineTo(W * 0.6, ground - H * 0.14);
     g.lineTo(W * 0.66, ground - H * 0.135); g.lineTo(W * 0.78, ground - H * 0.05);
-    g.lineTo(W, ground - H * 0.03); g.lineTo(W, H); g.lineTo(0, H); g.fill();
-    // detector panels light up when a particle lands
-    for (i = 0; i < panels.length; i++) {
-      var glow = Math.max(0, 1 - (now - panels[i].hit) / 0.7);
-      g.fillStyle = glow > 0 ? 'rgba(240,198,74,' + (0.25 + 0.75 * glow) + ')' : 'rgba(150,162,200,0.35)';
-      g.fillRect(panels[i].x, ground + 10, 8, 3);
+    g.lineTo(W, ground - H * 0.03); g.lineTo(W, ground); g.fill();
+    g.fillStyle = '#040817'; g.fillRect(0, ground, W, H - ground);
+    g.fillStyle = 'rgba(160,176,214,0.45)'; g.fillRect(0, ground, W, 1);
+
+    // particle tracks
+    g.lineCap = 'round';
+    g.font = 'italic 16px ' + FONT;
+    for (i = showers.length - 1; i >= 0; i--) {
+      var s = showers[i], fade = still ? 1 : 1 - Math.max(0, (now - s.end) / 1.1);
+      if (fade <= 0) { showers.splice(i, 1); continue; }
+      g.fillStyle = 'rgba(' + COLOR[s.kind] + ',' + fade + ')';
+      g.fillText(s.kind === 'g' ? 'γ' : 'p', s.lx, top0 + 20);
+      for (j = 0; j < s.segs.length; j++) {
+        var q = s.segs[j];
+        if (now < q.t0) continue;
+        var f = Math.min(1, (now - q.t0) / (q.t1 - q.t0));
+        var a = (q.type === 'h' ? 0.95 : q.type === 'm' ? 0.9 : q.type === 'g' ? 0.8 : 0.6) / (1 + q.gen * 0.08);
+        g.strokeStyle = 'rgba(' + COLOR[q.type] + ',' + a * fade + ')';
+        g.lineWidth = q.type === 'h' ? 1.7 : q.type === 'm' ? 1.3 : 1;
+        g.setLineDash(q.type === 'g' ? [5, 4] : []);
+        g.beginPath(); g.moveTo(q.x0, q.y0);
+        g.lineTo(q.x0 + (q.x1 - q.x0) * f, q.y0 + (q.y1 - q.y0) * f); g.stroke();
+        if (q.hitT !== null && !q.done && now >= q.hitT) { q.done = true; landed(s, q, still ? now : q.hitT); }
+      }
     }
+    g.setLineDash([]);
+
+    // scintillator panels, side view: they take the colour of the particle that lands
+    for (i = 0; i < panels.length; i++) {
+      var p = panels[i], glow = Math.max(0, 1 - (now - p.hit) / 0.8);
+      g.fillStyle = glow > 0 ? 'rgba(' + COLOR[p.type] + ',' + (0.35 + 0.65 * glow) + ')' : 'rgba(150,164,200,0.4)';
+      g.fillRect(p.x, ground + 9, 10, 4);
+      g.fillStyle = 'rgba(150,164,200,0.22)';
+      g.fillRect(p.x + 4, ground + 13, 2, 4);
+    }
+
+    // the same hits on the array seen from above
+    var cs = box.w / COLS;
+    g.fillStyle = 'rgba(4,8,23,0.85)'; g.fillRect(box.x - 8, box.y - 8, box.w + 16, box.h + 16);
+    g.strokeStyle = 'rgba(160,176,214,0.4)'; g.lineWidth = 1; g.strokeRect(box.x - 7.5, box.y - 7.5, box.w + 15, box.h + 15);
+    for (i = 0; i < grid.length; i++) {
+      var c = grid[i], lit = Math.max(0, 1 - (now - c.hit) / 2.2);
+      g.fillStyle = lit > 0 ? 'rgba(' + COLOR[c.type] + ',' + (0.3 + 0.7 * lit) + ')' : 'rgba(150,164,200,0.15)';
+      g.fillRect(box.x + (i % COLS) * cs + 1, box.y + Math.floor(i / COLS) * cs + 1, cs - 2, cs - 2);
+    }
+    g.font = 'italic 13px ' + FONT;
+    g.fillStyle = '#aab6d3';
+    g.fillText('Detector array, top view', box.x - 8, box.y + box.h + 24);
   }
 
   function frame(ms) {
     var now = ms / 1000;
-    if (now >= nextAt && showers.length < 4) { showers.push(newShower(now)); nextAt = now + rnd(0.9, 2.6); }
+    if (now >= nextAt && showers.length < 3) { showers.push(newShower(now)); nextAt = now + rnd(1.2, 2.8); }
     draw(now);
     requestAnimationFrame(frame);
   }
